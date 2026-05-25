@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Euler's Method Calculator</title>
+
+<!-- MathJax -->
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f7fb;
+    color: #2d3436;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+.card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #dfe6e9;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #6c5ce7;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a4bcf;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #6c5ce7;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f2f4f8;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Euler’s Method Calculator</h1>
+
+<!-- THEORY -->
+<div class="card">
+<h2>What is Euler’s Method?</h2>
+
+<p>
+Euler’s Method is a numerical technique used to approximate solutions to differential equations.
+Instead of solving the equation analytically, it uses step-by-step calculations.
+</p>
+
+<p>\( y_{n+1} = y_n + h f(x_n, y_n) \)</p>
+
+<ul>
+<li>h = step size</li>
+<li>(x₀, y₀) = initial values</li>
+<li>f(x, y) = derivative</li>
+</ul>
+
+<p>
+This method is widely used in engineering and computer simulations.
+</p>
+</div>
+
+<!-- ERROR -->
+{% if error %}
+<div class="card" style="background:#ffe6e6; color:#c0392b;">
+<p>{{ error }}</p>
+</div>
+{% endif %}
+
+<!-- CALCULATOR -->
+<div class="card">
+<h2>Calculator</h2>
+
+<form method="POST">
+<input type="text" name="func" placeholder="dy/dx (e.g. x² + y)" required>
+<input type="number" step="any" name="x0" placeholder="x₀" required>
+<input type="number" step="any" name="y0" placeholder="y₀" required>
+<input type="number" step="any" name="h" placeholder="Step size (h)" required>
+<input type="number" step="any" name="xn" placeholder="Target xₙ" required>
+
+<button type="submit">Calculate</button>
+</form>
+</div>
+
+<!-- RESULT -->
+{% if steps %}
+<div class="card">
+<h2>Result</h2>
+
+<p>\( \frac{dy}{dx} = {{ func }} \)</p>
+<p>x₀ = {{ x0 }}, y₀ = {{ y0 }}, h = {{ h }}, xₙ = {{ xn }}</p>
+
+<table>
+<tr>
+<th>Step</th>
+<th>x</th>
+<th>y</th>
+</tr>
+
+{% for i in range(steps|length) %}
+<tr>
+<td>{{ i }}</td>
+<td>{{ "%.5f"|format(steps[i][0]) }}</td>
+<td>{{ "%.5f"|format(steps[i][1]) }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/download">
+<button>Download CSV</button>
+</a>
+
+</div>
+{% endif %}
+
+<!-- GRAPH -->
+{% if graph %}
+<div class="card">
+<h2>Graph</h2>
+<img src="{{ graph }}" style="width:100%; border-radius:10px;">
+</div>
+{% endif %}
+
+<!-- WORKED EXAMPLES -->
+<div class="card">
+<h2>Worked Example 1</h2>
+
+<p>\( \frac{dy}{dx} = x + y \)</p>
+<p>x₀ = 0, y₀ = 1, h = 0.1, xₙ = 0.2</p>
+
+<p>\( y_1 = 1 + 0.1(0 + 1) = 1.1 \)</p>
+<p>\( y_2 = 1.1 + 0.1(0.1 + 1.1) = 1.22 \)</p>
+
+<p><strong>Final:</strong> \( y(0.2) ≈ 1.22 \)</p>
+</div>
+
+<div class="card">
+<h2>Worked Example 2</h2>
+
+<p>\( \frac{dy}{dx} = x^2 + y \)</p>
+<p>x₀ = 0, y₀ = 1, h = 0.1, xₙ = 0.2</p>
+
+<p>\( y_1 = 1 + 0.1(0^2 + 1) = 1.1 \)</p>
+<p>\( y_2 = 1.1 + 0.1(0.1^2 + 1.1) = 1.211 \)</p>
+
+<p><strong>Final:</strong> \( y(0.2) ≈ 1.211 \)</p>
+</div>
+
+</div>
+</body>
+</html>
